@@ -1,7 +1,14 @@
-import * as fs from "fs-extra";
+import { readFile } from "node:fs/promises";
 import * as png from "upng-js";
 
 import { BitMatrix } from "../src/BitMatrix";
+
+function toArrayBuffer(buffer: Buffer): ArrayBuffer {
+  return buffer.buffer.slice(
+    buffer.byteOffset,
+    buffer.byteOffset + buffer.byteLength,
+  ) as ArrayBuffer;
+}
 
 export function bitMatrixToPng(matrix: BitMatrix) {
   const output = new Uint8ClampedArray(matrix.width * matrix.height * 4);
@@ -15,24 +22,28 @@ export function bitMatrixToPng(matrix: BitMatrix) {
       output[i + 3] = 0xff;
     }
   }
-  return new Buffer(png.encode(output, matrix.width, matrix.height, 0));
+  return Buffer.from(png.encode([output.buffer as ArrayBuffer], matrix.width, matrix.height, 0));
 }
 
-export async function loadPng(path) {
-  const data = png.decode(await fs.readFile(path));
+export async function loadPng(path: string) {
+  const data = png.decode(toArrayBuffer(await readFile(path)));
+  const frame = png.toRGBA8(data)[0];
+  if (!frame) {
+    throw new Error(`PNG has no frames: ${path}`);
+  }
   const out: {
-    data: Uint8ClampedArray,
-    height: number,
-    width: number,
+    data: Uint8ClampedArray;
+    height: number;
+    width: number;
   } = {
-    data: png.toRGBA8(data),
+    data: new Uint8ClampedArray(frame),
     height: data.height,
     width: data.width,
   };
   return out;
 }
 
-export async function loadBinarized(path) {
+export async function loadBinarized(path: string) {
   const image = await loadPng(path);
   const out = BitMatrix.createEmpty(image.width, image.height);
   for (let x = 0; x < image.width; x++) {

@@ -3,8 +3,64 @@
   "version": "1.4.0",
   "description": "A pure javascript QR code reading library that takes in raw images and will locate, extract and parse any QR code found within.",
   "repository": "https://github.com/cozmo/jsQR",
-  "main": "./dist/jsQR.js",
-  "types": "./dist/index.d.ts",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "browser": "./dist/jsQR.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/esm/index.js"
+    },
+    "./basic": {
+      "types": "./dist/types/basic.d.ts",
+      "import": "./dist/esm/basic.js",
+      "require": "./dist/cjs/basic.cjs",
+      "default": "./dist/esm/basic.js"
+    },
+    "./core": {
+      "types": "./dist/types/core.d.ts",
+      "import": "./dist/esm/core.js",
+      "require": "./dist/cjs/core.cjs"
+    },
+    "./modes": {
+      "types": "./dist/types/modes.d.ts",
+      "import": "./dist/esm/modes.js",
+      "require": "./dist/cjs/modes.cjs"
+    },
+    "./modes/eci": {
+      "types": "./dist/types/modes/eci.d.ts",
+      "import": "./dist/esm/modes/eci.js",
+      "require": "./dist/cjs/modes/eci.cjs"
+    },
+    "./modes/kanji": {
+      "types": "./dist/types/modes/kanji.d.ts",
+      "import": "./dist/esm/modes/kanji.js",
+      "require": "./dist/cjs/modes/kanji.cjs"
+    },
+    "./profiles/basic": {
+      "types": "./dist/types/profiles/basic.d.ts",
+      "import": "./dist/esm/profiles/basic.js",
+      "require": "./dist/cjs/profiles/basic.cjs"
+    },
+    "./profiles/full": {
+      "types": "./dist/types/profiles/full.d.ts",
+      "import": "./dist/esm/profiles/full.js",
+      "require": "./dist/cjs/profiles/full.cjs"
+    },
+    "./browser": "./dist/jsQR.js",
+    "./browser-basic": "./dist/jsQR.basic.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "contributors": [
     {
       "name": "Cosmo Wolfe",
@@ -17,45 +73,28 @@
   ],
   "license": "Apache-2.0",
   "devDependencies": {
-    "@types/fs-extra": "^4.0.2",
-    "@types/jest": "^20.0.8",
-    "@types/node": "^8.0.27",
-    "awesome-typescript-loader": "^3.2.3",
-    "fs-extra": "^4.0.1",
-    "jest": "^23.1.0",
-    "rimraf": "^2.6.2",
-    "ts-jest": "^23.0.4",
-    "ts-node": "^3.3.0",
-    "tslint": "^5.7.0",
-    "typescript": "^2.5.2",
-    "upng-js": "^1.0.1",
-    "webpack": "^3.10.0"
+    "@biomejs/biome": "^2.4.1",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/node": "^24.10.1",
+    "@types/upng-js": "^2.1.5",
+    "rollup": "^4.53.3",
+    "rollup-plugin-dts": "^6.2.3",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "upng-js": "^2.1.0",
+    "vitest": "^4.0.13"
   },
   "scripts": {
-    "prebuild": "rimraf dist",
-    "build": "webpack",
-    "watch": "webpack --watch",
-    "test": "jest",
-    "lint": "tslint --project .",
-    "generate-test-data": "ts-node --project tests/ tests/generate-test-data.ts"
-  },
-  "jest": {
-    "testRegex": ".*test.ts",
-    "moduleFileExtensions": [
-      "ts",
-      "js"
-    ],
-    "transform": {
-      "^.+\\.ts$": "<rootDir>/node_modules/ts-jest/preprocessor.js"
-    },
-    "globals": {
-      "ts-jest": {
-        "tsConfig": {
-          "noImplicitAny": false,
-          "lib": ["es2015"],
-          "types": ["jest", "node"]
-        }
-      }
-    }
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && rollup -c && npm run size",
+    "build:watch": "rollup -c --watch",
+    "format": "biome format --write .",
+    "format:check": "biome check --linter-enabled=false --assist-enabled=false .",
+    "generate-test-data": "tsx tests/generate-test-data.ts",
+    "lint": "biome lint --error-on-warnings .",
+    "size": "node scripts/check-size.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   }
 }

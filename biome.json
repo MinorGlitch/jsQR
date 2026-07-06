@@ -1,0 +1,54 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.2/schema.json",
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "src/index.ts",
+      "src/basic.ts",
+      "src/core.ts",
+      "src/modes.ts",
+      "src/modes/**/*.ts",
+      "src/profiles/**/*.ts",
+      "src/scanner.ts",
+      "src/decoder/core.ts",
+      "src/decoder/decoder.ts",
+      "src/decoder/basic.ts",
+      "src/decoder/basic.test.ts",
+      "src/decoder/test.ts",
+      "src/decoder/decodeData/core.ts",
+      "src/decoder/decodeData/index.ts",
+      "src/decoder/decodeData/basic.ts",
+      "src/decoder/decodeData/modeBytes.ts",
+      "src/decoder/decodeData/types.ts",
+      "src/decoder/decodeData/modes/**/*.ts",
+      "src/decoder/decodeData/profiles/**/*.ts",
+      "tests/**/*.ts",
+      "scripts/**/*.mjs",
+      "rollup.config.mjs",
+      "vitest.config.ts",
+      "package.json",
+      "tsconfig.json",
+      "biome.json",
+      "!dist",
+      "!docs"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  }
+}

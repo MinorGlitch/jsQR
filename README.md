@@ -22,9 +22,11 @@ npm install jsqr --save
 ```javascript
 // ES6 import
 import jsQR from "jsqr";
+import jsQRBasic from "jsqr/basic";
 
 // CommonJS require
 const jsQR = require("jsqr");
+const jsQRBasic = require("jsqr/basic");
 
 jsQR(...);
 ```
@@ -38,6 +40,42 @@ Alternatively for frontend use [`jsQR.js`](./dist/jsQR.js) can be included with 
   jsQR(...);
 </script>
 ```
+
+The default export is the full decoder and preserves support for all existing QR data modes,
+including ECI and Kanji. Size-sensitive applications that only need standard numeric,
+alphanumeric, and byte payloads can use the basic profile instead:
+
+```html
+<script src="jsQR.basic.js"></script>
+<script>
+  jsQR(...);
+</script>
+```
+
+The basic build is also exposed as `jsqr/basic` for ESM and CommonJS consumers.
+
+### Tree-shakable mode support
+
+Mode support is split into separate modules. The full `jsqr` entry imports every mode for backward
+compatibility. The `jsqr/basic` entry imports only numeric, alphanumeric, and byte mode decoders.
+Advanced consumers can compose their own scanner from profiles and mode decoders:
+
+```javascript
+import { createDecodeData, createDecoder, createScanner } from "jsqr/core";
+import { decodeNumeric, MODE_NUMERIC } from "jsqr/modes";
+
+const decodeData = createDecodeData({
+  modes: {
+    [MODE_NUMERIC]: decodeNumeric,
+  },
+});
+
+const jsQR = createScanner(createDecoder(decodeData));
+```
+
+Kanji and ECI support live behind `jsqr/modes/kanji`, `jsqr/modes/eci`, and
+`jsqr/profiles/full`, so bundlers can leave those modules out when an application does not import
+them.
 
 ### A note on webcams
 jsQR is designed to be a completely standalone library for scanning QR codes. By design it does not include any platform specific code. This allows it to just as easily scan a frontend webcam stream, a user uploaded image, or be used as part of a backend Node.js process.
@@ -78,7 +116,7 @@ Has points for the following locations.
   - Finder patterns - `topRightFinderPattern`/`topLeftFinderPattern`/`bottomLeftFinderPattern`
   - May also have a point for the `bottomRightAlignmentPattern` assuming one exists and can be located.
 
-Because the library is written in [typescript](http://www.typescriptlang.org/) you can also view the [type definitions](./dist/index.d.ts) to understand the API.
+Because the library is written in [typescript](http://www.typescriptlang.org/) you can also view the [type definitions](./dist/types/index.d.ts) to understand the API.
 
 ## Contributing
 
