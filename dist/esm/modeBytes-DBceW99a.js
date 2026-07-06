@@ -1,0 +1,8 @@
+const MODE_TERMINATOR = 0x0;
+const MODE_NUMERIC = 0x1;
+const MODE_ALPHANUMERIC = 0x2;
+const MODE_BYTE = 0x4;
+const MODE_ECI = 0x7;
+const MODE_KANJI = 0x8;
+
+export { MODE_ALPHANUMERIC as M, MODE_BYTE as a, MODE_ECI as b, MODE_KANJI as c, MODE_NUMERIC as d, MODE_TERMINATOR as e };
