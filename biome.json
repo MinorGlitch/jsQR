@@ -10,6 +10,7 @@
       "src/modes/**/*.ts",
       "src/profiles/**/*.ts",
       "src/scanner.ts",
+      "src/decoder/version*.ts",
       "src/decoder/core.ts",
       "src/decoder/decoder.ts",
       "src/decoder/basic.ts",

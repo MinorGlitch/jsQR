@@ -1,6 +1,6 @@
 'use strict';
 
-var scanner = require('./scanner-By0xeIJr.cjs');
+var scanner = require('./scanner-DTlzO7-w.cjs');
 var modeBytes = require('./modeBytes-BoF2x-KP.cjs');
 
 const Mode = {

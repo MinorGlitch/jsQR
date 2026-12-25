@@ -1,6 +1,6 @@
 'use strict';
 
-var scanner = require('./scanner-By0xeIJr.cjs');
+var scanner = require('./scanner-DTlzO7-w.cjs');
 var profiles_full = require('./profiles/full.cjs');
 require('./modeBytes-BoF2x-KP.cjs');
 require('./modes.cjs');
