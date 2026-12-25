@@ -34,6 +34,14 @@ describe("decode", () => {
     });
   });
 
+  it("decodes a clean version 23 code at error correction level L", async () => {
+    // Every block is full, so a misplaced alignment pattern exceeds what level L can correct.
+    const data = await loadBinarized("./src/decoder/test-data/version-23-l.png");
+    const result = decode(data);
+    expect(result?.version).toBe(23);
+    expect(result?.text).toBe("Version 23-L regression fixture. ".repeat(40).slice(0, 1091));
+  });
+
   it("decodes a kanji code", async () => {
     const data = await loadBinarized("./src/decoder/test-data/kanji.png");
     expect(decode(data)).toEqual({

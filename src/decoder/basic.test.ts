@@ -12,6 +12,13 @@ describe("basic profile decode", () => {
     expect(decode(byte)?.text).toBe("Test");
   });
 
+  it("decodes a clean version 23 code at error correction level L", async () => {
+    const data = await loadBinarized("./src/decoder/test-data/version-23-l.png");
+    const result = decode(data);
+    expect(result?.version).toBe(23);
+    expect(result?.text).toBe("Version 23-L regression fixture. ".repeat(40).slice(0, 1091));
+  });
+
   it("returns null for modes excluded from the basic profile", async () => {
     const kanji = await loadBinarized("./src/decoder/test-data/kanji.png");
     const eci = await loadBinarized("./src/decoder/test-data/eci.png");
