@@ -1,4 +1,4 @@
-import { c as createDecodeData, a as createDecoder, b as createScanner } from './scanner-D7EIqz9D.js';
+import { c as createDecodeData, a as createDecoder, b as createScanner } from './scanner-COG7R0Bn.js';
 import { basicDecodeDataProfile } from './profiles/basic.js';
 import './modeBytes-DBceW99a.js';
 import './modes.js';
